@@ -5,7 +5,7 @@ A full-stack rental space finder built with the **MEAN** stack (MongoDB, Express
 > **Ghar ki Khoj** means *"Search for a Home"* in Hindi.
 
 [![Watch the video](https://img.youtube.com/vi/KMfkHITcUXg/maxresdefault.jpg)](https://youtu.be/KMfkHITcUXg?si=UakBLbE_C1GHVdlv)
-[![Watch the video](https://img.youtube.com/vi/KMfkHITcUXg/maxresdefault.jpg)](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3)
+[![Watch the video](https://img.youtube.com/vi/eHpgTCTS5tQ/maxresdefault.jpg)](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3)
 
 ## Features
 
