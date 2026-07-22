@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Angular
+frontend/dist/
+frontend/.angular/cache/
+frontend/tmp/
+frontend/out-tsc/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+coverage/

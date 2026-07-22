@@ -1,0 +1,239 @@
+<div class="row" style="margin-left: 2px;">
+    <div class="col-xs-12" style="padding-left: 0; padding-right: 0;">
+        <div class="col-xs-7" style="padding-left: 0; padding-right: 8px;">
+            <input 
+            type="text" 
+            class="form-control"
+            style="padding-right: 0;"
+            id="search"
+            placeholder="Search by location"
+            [(ngModel)]="userInput">
+        </div>
+        <div class="col-xs-5" style="padding-left: 0; padding-right: 0;">
+            <button class="btn btn-info"
+                style="background-color: #62A4BA; border-color: #62A4BA;"
+                (click)="onSearchAddress()"> 
+                Search {{ magnifyingGlass }}
+            </button>
+            <button class="btn btn-info"
+                style="margin-left: 8px; margin-right: 0; background-color: #62A4BA; border-color: #62A4BA;"
+                (click)="onAddNewSpace()"> 
+                Add New Space {{ plusEmoji }}
+            </button>
+            <button class="btn btn-warning"
+                style="margin-left: 8px; background-color: #DEAE2A; border-color: #DEAE2A;"
+                (click)="onFilters()"> 
+                {{ filterOptionsVisible ? "Hide Filters" : "Show Filters"}}
+            </button>
+        </div>   
+    </div>
+    <div class="col-xs-12" style="margin-top: 8px; padding: 0;" *ngIf="filterOptionsVisible"> 
+        <form [formGroup]="filterForm" (ngSubmit)="onSubmitFilters()">
+            <div class="form-group col-xs-1" style="padding: 0;">
+                <label> Type: </label>
+                <br>
+                <input
+                    class="form-check-input"
+                    type="radio" 
+                    value="Flat"
+                    (formControlName)="value"
+                    (change)="onTypeChange($event.target.value)"
+                    name="type">
+                <span> {{" "}} </span>
+                <label> Flat </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio"
+                    value="House"
+                    (formControlName)="value"
+                    (change)="onTypeChange($event.target.value)"
+                    name="type">
+                <span> {{" "}} </span>
+                <label> House </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="Room"
+                    (formControlName)="value"                    
+                    (change)="onTypeChange($event.target.value)"
+                    name="type">
+                <span> {{" "}} </span>
+                <label> Room </label>
+                <br>
+                <input
+                    class="form-check-input" 
+                    type="radio" 
+                    value="Other"
+                    (formControlName)="value"
+                    (change)="onTypeChange($event.target.value)"
+                    name="type">
+                <span> {{" "}} </span>
+                <label> Other </label>
+            </div>
+             <div class="form-group col-xs-2" style="padding: 0; padding-left: 30px;">
+                <label> Bedroom Type: </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="1-BHK / 1-RK"
+                    (formControlName)="value"
+                    (change)="onBtypeChange($event.target.value)"
+                    name="btype">
+                    <span> {{" "}} </span>
+                <label> 1RK / 1BHK </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="2-BHK"
+                    (formControlName)="value"
+                    (change)="onBtypeChange($event.target.value)"
+                    name="btype">
+                    <span> {{" "}} </span>
+                <label> 2BHK </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="3-BHK"
+                    (formControlName)="value"
+                    (change)="onBtypeChange($event.target.value)"
+                    name="btype">
+                    <span> {{" "}} </span>
+                <label> 3BHK </label>
+                <br>
+                <input
+                    class="form-check-input"
+                    type="radio" 
+                    value="Other"
+                    (formControlName)="value"
+                    (change)="onBtypeChange($event.target.value)"
+                    name="btype">
+                    <span> {{" "}} </span>
+                <label> Other </label>
+                <br>
+            </div>
+            <div class="form-group col-xs-2" style="padding: 0;">
+                <label > Family Preference:  </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="Family"
+                    (formControlName)="value"
+                    (change)="onFamilyPrefChange($event.target.value)"
+                    name="familyPref">
+                    <span> {{" "}} </span>
+                <label> Family </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="Does not matter"
+                    (formControlName)="value"
+                    (change)="onFamilyPrefChange($event.target.value)"
+                    name="familyPref">
+                    <span> {{" "}} </span>
+                <label> Does not matter </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="Only for girls"
+                    (formControlName)="value"
+                    (change)="onFamilyPrefChange($event.target.value)"
+                    name="familyPref">
+                    <span> {{" "}} </span>
+                <label> Only for girls </label>
+                <br>
+                <input 
+                    class="form-check-input"
+                    type="radio" 
+                    value="Only for boys"
+                    (formControlName)="value"
+                    (change)="onFamilyPrefChange($event.target.value)"
+                    name="familyPref">
+                    <span> {{" "}} </span>
+                <label> Only for boys </label>
+            </div>
+            <div class="form-group col-xs-6" style="padding: 0;">
+                <div class="col-xs-4" style="padding: 0;">
+                    <label > Food Preference:  </label>
+                    <br>
+                    <input 
+                        class="form-check-input"
+                        type="radio" 
+                        value="Vegetarian "
+                        (formControlName)="value"
+                        (change)="onFoodPrefChange($event.target.value)"
+                        name="foodPref">
+                        <span> {{"  "}} </span>
+                    <label> Vegetarian </label>
+                    <br>
+                    <input 
+                        class="form-check-input"
+                        type="radio" 
+                        value="Does not matter"
+                        (formControlName)="value"
+                        (change)="onFoodPrefChange($event.target.value)"
+                        name="foodPref">
+                        <span> {{"  "}} </span>
+                    <label> Does not matter </label>
+                </div>
+                <div class="col-xs-4" style="padding: 0;">
+                    <div class="form-group text-center">
+                        <label> Distance:  </label>   
+                        <br> 
+                        <p class="text-left"> Less than- </p>
+                        <input 
+                            class="form-range-input" 
+                            type="range" value="8" min="1" max="13"
+                            (formControlName)="value"
+                            (change)="onDistChange($event.target.value)">   
+                        <p class="text-center"> {{ distance }} Km. </p>        
+                        </div>
+                </div>
+                <div class="col-xs-4" style="padding: 0; padding-left: 8px;">
+                    <div class="form-group text-center">
+                        <label > Rent:  </label>   
+                        <br> 
+                        <p class="text-left"> Maximum rent- </p>
+                        <input 
+                            class="form-range-input" 
+                            type="range" value="15" min="1" max="50"
+                            (formControlName)="value"
+                            (change)="onRentChange($event.target.value)">   
+                        <p class="text-center"> Rs.{{ rent }}000 </p>          
+                    </div>
+                </div>    
+                <div class="col-xs-12" style="padding: 0; margin: 0;">                  
+                    <button class="btn btn-primary btn-block"
+                        type="submit"
+                        style="margin-left: 6px; background-color: #62A4BA; border-color: #62A4BA;"
+                        *ngIf="filterOptionsVisible"> 
+                        Apply Filters
+                    </button>
+                </div>   
+            </div>  
+        </form>  
+    </div>  
+</div>
+<div class="row" *ngIf="rentalsG.length > 0; else emptyRentals">
+    <div class="col-xs-6 col-md-3" 
+        *ngFor="let rentalElement of rentalsG; let i = index" 
+        style="padding: 5px;">
+        <app-rental-item 
+            [newElement]="rentalElement"
+            [index]="i">
+        </app-rental-item>
+    </div>
+</div>
+<ng-template #emptyRentals>
+    <h3> No data matches applied filters! </h3>
+    <p> Try adjusting the filters. </p>
+</ng-template>
+
+
