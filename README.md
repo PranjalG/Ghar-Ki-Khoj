@@ -6,7 +6,8 @@ A full-stack rental space finder built with the **MEAN** stack (MongoDB, Express
 
 **Repository:** [github.com/PranjalG/Ghar-Ki-Khoj](https://github.com/PranjalG/Ghar-Ki-Khoj)
 
----
+[![Watch the video]([[https://youtube.com](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3)](https://youtu.be/KMfkHITcUXg?si=hAoODp65EfQ05pKV))]([[https://youtu.be](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3)](https://youtu.be/KMfkHITcUXg?si=hAoODp65EfQ05pKV))
+[![Watch the video]([https://youtube.com](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3))]([https://youtu.be](https://youtu.be/eHpgTCTS5tQ?si=VN_LmMRrGoO6TaX3))
 
 ## Features
 
